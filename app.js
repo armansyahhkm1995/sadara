@@ -69,6 +69,87 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Project Documentation Lightbox (Next / Previous / Keyboard)
+  const gallery = document.getElementById('projectGallery');
+  if (gallery) {
+    const items = Array.from(gallery.querySelectorAll('.project-photo-item'));
+    const photos = items.map((btn) => {
+      const img = btn.querySelector('img');
+      return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || 'Project photo' };
+    });
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'lightbox-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-label', 'Project documentation photo viewer');
+    backdrop.innerHTML = `
+      <div class="lightbox-dialog">
+        <div class="lightbox-bar">
+          <span id="lightboxCaption"></span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="lightboxCounter" style="font-variant-numeric:tabular-nums;"></span>
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+          </div>
+        </div>
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav" id="lightboxPrev" aria-label="Previous photo">&#8592;</button>
+          <img class="lightbox-img" id="lightboxImg" src="" alt="">
+          <button type="button" class="lightbox-nav" id="lightboxNext" aria-label="Next photo">&#8594;</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+
+    const imgEl = document.getElementById('lightboxImg');
+    const captionEl = document.getElementById('lightboxCaption');
+    const counterEl = document.getElementById('lightboxCounter');
+    const closeBtn = document.getElementById('lightboxClose');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
+    let currentIndex = 0;
+    let lastTrigger = null;
+
+    const renderPhoto = (index) => {
+      currentIndex = (index + photos.length) % photos.length;
+      const item = photos[currentIndex];
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+      captionEl.textContent = item.alt;
+      counterEl.textContent = `${currentIndex + 1} / ${photos.length}`;
+    };
+
+    const openLightbox = (index, trigger) => {
+      lastTrigger = trigger;
+      renderPhoto(index);
+      backdrop.classList.add('is-open');
+      closeBtn.focus();
+    };
+
+    const closeLightbox = () => {
+      backdrop.classList.remove('is-open');
+      if (lastTrigger) lastTrigger.focus();
+    };
+
+    items.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx, btn));
+    });
+
+    prevBtn.addEventListener('click', () => renderPhoto(currentIndex - 1));
+    nextBtn.addEventListener('click', () => renderPhoto(currentIndex + 1));
+    closeBtn.addEventListener('click', closeLightbox);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!backdrop.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') renderPhoto(currentIndex - 1);
+      if (e.key === 'ArrowRight') renderPhoto(currentIndex + 1);
+    });
+  }
+
   // Dynamic Service Templates for B2B Consultation Form
   const serviceTemplates = {
     'study-research': {
