@@ -191,7 +191,7 @@ a { color: inherit; }
 .btn-primary {
   background: var(--amber-500);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(224, 109, 27, 0.25);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
 }
 
 .btn-primary:hover { background: var(--amber-600); }
@@ -254,12 +254,10 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 600;
   color: #93c5fd;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .eyebrow-dark {
@@ -347,11 +345,49 @@ h1, h2, h3, h4 {
 
 .case-meta-box strong {
   display: block;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--amber-600);
   margin-bottom: 6px;
+}
+
+.challenge-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber-500);
+  border-radius: var(--radius-sm);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.challenge-card h3 {
+  font-size: 17px;
+  color: var(--navy-900);
+  margin: 0 0 8px;
+}
+
+.challenge-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.process-step {
+  border-top: 2px solid var(--navy-900);
+  padding-top: 16px;
+}
+
+.process-step h3 {
+  font-size: 17px;
+  color: var(--navy-900);
+  margin: 0 0 6px;
+}
+
+.process-step p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .case-meta-box p {
@@ -393,17 +429,15 @@ h1, h2, h3, h4 {
 }
 
 .hero-card {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-lg);
   padding: 26px;
-  backdrop-filter: blur(10px);
 }
 
 .hero-card h2 {
   font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   color: #93c5fd;
   margin-bottom: 14px;
 }
@@ -491,15 +525,14 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-md);
   padding: 24px;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
   display: flex;
   flex-direction: column;
 }
 
 .card:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: #c2cfe0;
+  border-color: #94a3b8;
 }
 
 .card-icon {
@@ -554,13 +587,12 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .service-img-card:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: #c2cfe0;
+  border-color: #94a3b8;
 }
 
 .service-img-card img {
@@ -610,11 +642,6 @@ h1, h2, h3, h4 {
   height: 220px;
   object-fit: cover;
   display: block;
-  transition: transform 0.25s ease;
-}
-
-.project-photo-item:hover img {
-  transform: scale(1.03);
 }
 
 /* Back-to-Top Button */
@@ -627,15 +654,13 @@ h1, h2, h3, h4 {
   height: 44px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(15, 41, 74, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--navy-900);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -675,10 +700,8 @@ h1, h2, h3, h4 {
 }
 
 .service-feature-card .tag {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 600;
   color: #93c5fd;
   margin-bottom: 10px;
 }
@@ -867,8 +890,7 @@ h1, h2, h3, h4 {
 
 .site-footer h3 {
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 700;
   color: #93c5fd;
   margin-bottom: 14px;
 }
@@ -941,9 +963,7 @@ h1, h2, h3, h4 {
     top: 76px;
     left: 0;
     right: 0;
-    background: rgba(9, 21, 38, 0.96);
-    backdrop-filter: saturate(180%) blur(18px);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    background: var(--navy-950);
     padding: 16px 4%;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: var(--shadow-md);
