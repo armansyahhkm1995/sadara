@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Mobile Navigation Drawer
+  // Mobile Navigation Drawer (with Escape & click-outside close)
   const menuBtn = document.getElementById('menuToggle');
   const navLinks = document.getElementById('primaryNav');
   if (menuBtn && navLinks) {
@@ -39,10 +39,33 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileCta.textContent = 'Request Consultation';
       navLinks.appendChild(mobileCta);
     }
+
+    const closeDrawer = () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('is-open');
+    };
+
     menuBtn.addEventListener('click', () => {
       const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-expanded', String(!expanded));
       navLinks.classList.toggle('is-open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('is-open')) {
+        closeDrawer();
+        menuBtn.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('is-open') && header && !header.contains(e.target)) {
+        closeDrawer();
+      }
     });
   }
 
@@ -123,8 +146,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const getPayload = () => {
-      const name = document.getElementById('leadName').value.trim();
-      const company = document.getElementById('leadCompany').value.trim();
+      const nameInput = document.getElementById('leadName');
+      const companyInput = document.getElementById('leadCompany');
+      const name = nameInput.value.trim();
+      const company = companyInput.value.trim();
       const role = document.getElementById('leadRole').value.trim();
       const contactEl = document.getElementById('leadContact');
       const contact = contactEl ? contactEl.value.trim() : '';
@@ -136,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
           statusEl.textContent = 'Please fill in your Name and Company / Organization before sending.';
           statusEl.style.color = '#b91c1c';
         }
+        (!name ? nameInput : companyInput).focus();
         return null;
       }
 

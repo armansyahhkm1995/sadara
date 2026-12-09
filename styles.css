@@ -9,9 +9,9 @@
   --navy-900: #0f294a;
   --navy-800: #163d6f;
   --navy-700: #1d5fd6;
-  --amber-500: #1d5fd6;
-  --amber-600: #1448a8;
-  --amber-100: #eaf2ff;
+  --accent-500: #1d5fd6;
+  --accent-600: #1448a8;
+  --accent-100: #eaf2ff;
   --footer-bg: #0b0e14;
   --bg: #f7f9fc;
   --surface: #ffffff;
@@ -32,6 +32,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
+section[id], div[id], article[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -43,7 +47,9 @@ body {
 }
 
 img { max-width: 100%; display: block; }
-a { color: inherit; }
+a, button, .btn {
+  touch-action: manipulation;
+}
 
 :focus-visible {
   outline: 3px solid var(--amber-500);
@@ -189,12 +195,12 @@ a { color: inherit; }
 .btn:active { transform: scale(0.98); }
 
 .btn-primary {
-  background: var(--amber-500);
+  background: var(--accent-500);
   color: #ffffff;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
 }
 
-.btn-primary:hover { background: var(--amber-600); }
+.btn-primary:hover { background: var(--accent-600); }
 
 .btn-navy {
   background: var(--navy-900);
@@ -235,7 +241,7 @@ a { color: inherit; }
   background-position: center;
   color: #ffffff;
   padding: clamp(112px, 12vw, 148px) 0 clamp(56px, 8vw, 92px);
-  border-bottom: 3px solid var(--amber-500);
+  border-bottom: 3px solid var(--accent-500);
 }
 
 .hero-sub {
@@ -261,13 +267,17 @@ a { color: inherit; }
 }
 
 .eyebrow-dark {
-  color: var(--amber-600);
+  color: var(--accent-600);
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
   margin-top: 0;
+}
+
+h1, h2 {
+  text-wrap: balance;
 }
 
 .hero h1 {
@@ -347,14 +357,14 @@ h1, h2, h3, h4 {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: var(--amber-600);
+  color: var(--accent-600);
   margin-bottom: 6px;
 }
 
 .challenge-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--amber-500);
+  border-left: 3px solid var(--accent-500);
   border-radius: var(--radius-sm);
   padding: 22px;
   display: flex;
@@ -421,6 +431,17 @@ h1, h2, h3, h4 {
 }
 
 .faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary span {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.faq-item[open] summary span {
+  transform: rotate(45deg);
+}
 
 .faq-item p {
   margin: 12px 0 0;
@@ -539,8 +560,8 @@ h1, h2, h3, h4 {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: var(--amber-100);
-  color: var(--amber-600);
+  background: var(--accent-100);
+  color: var(--accent-600);
   display: grid;
   place-items: center;
   margin-bottom: 16px;
@@ -569,7 +590,7 @@ h1, h2, h3, h4 {
   padding-top: 16px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--amber-600);
+  color: var(--accent-600);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -723,7 +744,7 @@ h1, h2, h3, h4 {
   font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 800;
-  color: var(--amber-600);
+  color: var(--accent-600);
   margin-bottom: 8px;
 }
 
@@ -760,8 +781,8 @@ h1, h2, h3, h4 {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  background: var(--amber-100);
-  color: var(--amber-600);
+  background: var(--accent-100);
+  color: var(--accent-600);
 }
 
 .placeholder-notice {
@@ -813,8 +834,8 @@ h1, h2, h3, h4 {
 
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
-  border-color: var(--amber-500);
-  box-shadow: 0 0 0 3px rgba(224, 109, 27, 0.18);
+  border-color: var(--accent-500);
+  box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.18);
 }
 
 .form-status {
@@ -835,7 +856,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 28px;
   flex-wrap: wrap;
-  border-left: 5px solid var(--amber-500);
+  border-left: 5px solid var(--accent-500);
 }
 
 .cta-banner h2 {
@@ -987,5 +1008,13 @@ h1, h2, h3, h4 {
   }
   .hero-actions, .cta-banner > a, .form-card .btn {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
